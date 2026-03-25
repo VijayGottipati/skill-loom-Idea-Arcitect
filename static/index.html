@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architect's Council | Neural AI Orchestration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Outfit:wght@100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>Architect</h1>
+        <p>Neural Council</p>
+      </div>
+      
+      <div class="sidebar-actions">
+        <button class="btn primary" id="btn-new-session-sidebar" style="width: 100%;">+ New Session</button>
+      </div>
+
+      <nav class="session-history">
+        <h3 class="nav-label">Recent Sessions</h3>
+        <ul id="history-list" class="history-list">
+          <li class="history-item empty">Loading context...</li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div id="health-pill" class="pill">Neural Link Active</div>
+      </div>
+    </aside>
+
+    <!-- CENTER CONTENT -->
+    <div class="layout">
+      <header class="top">
+        <div class="brand">
+          <h1>Architect's Council</h1>
+          <p class="tagline">Two-Tier Cognitive Architecture for Self-Evolving AI</p>
+        </div>
+        
+        <ul class="pipeline" aria-label="Workflow progress">
+          <li class="pipeline__item" id="step-1">
+            <span class="pipeline__dot">1</span>
+            <span class="pipeline__label">Skill-Loom</span>
+          </li>
+          <li class="pipeline__arrow"></li>
+          <li class="pipeline__item" id="step-2">
+            <span class="pipeline__dot">2</span>
+            <span class="pipeline__label">Blueprint</span>
+          </li>
+          <li class="pipeline__arrow"></li>
+          <li class="pipeline__item" id="step-3">
+            <span class="pipeline__dot">3</span>
+            <span class="pipeline__label">Optimization</span>
+          </li>
+          <li class="pipeline__arrow"></li>
+          <li class="pipeline__item" id="step-4">
+            <span class="pipeline__dot">4</span>
+            <span class="pipeline__label">Q&A</span>
+          </li>
+        </ul>
+      </header>
+
+      <main>
+        <!-- Session Config -->
+        <section class="card" id="session-card">
+          <div class="grid-2">
+            <div class="field">
+              <label for="session-id">Session Identifier</label>
+              <input type="text" id="session-id" placeholder="UUID-v4">
+            </div>
+            <div class="field">
+              <label for="project-name">Project Designation</label>
+              <input type="text" id="project-name" value="council_project">
+            </div>
+          </div>
+        </section>
+
+        <!-- Skill-Loom Mission -->
+        <section class="card">
+          <div class="card-head">
+            <span class="step-badge">SL</span>
+            <div class="card-head__content">
+              <h2>Skill-Loom Mission</h2>
+              <p class="card-sub">Single-thread pipeline: Fox → Apex → Anchor → User Zero → Protocol Scout</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="user-prompt">Project Mission / Prompt</label>
+            <textarea id="user-prompt" rows="4" placeholder="Describe the architectural challenge..."></textarea>
+          </div>
+          <div class="actions" hidden>
+            <button class="btn primary" id="btn-tier1">Initiate Tier 1 Debate</button>
+            <span class="endpoint-chip"><code>POST</code> /tier1/run</span>
+          </div>
+          <div id="tier1-status" class="status" hidden></div>
+          <div id="tier1-output" class="output" hidden></div>
+          <div class="actions" id="tier1-extra-actions" style="margin-top: 1rem;" hidden>
+            <button class="btn secondary small" id="btn-redo-tier1">Redo Debate</button>
+            <button class="btn secondary small" id="btn-view-tier1-log">View Debate Log</button>
+          </div>
+        </section>
+
+        <!-- Tier 2 Scaling -->
+        <section class="card" hidden>
+          <div class="card-head">
+            <span class="step-badge">T2</span>
+            <div class="card-head__content">
+              <h2>Builder Scaling</h2>
+              <p class="card-sub">Turning concepts into structured blueprints</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="blueprint-version">Blueprint Iteration</label>
+              <input type="number" id="blueprint-version" value="1" min="1">
+            </div>
+          </div>
+          <div class="field">
+            <label for="gap-override">Gap Card Override (Optional JSON)</label>
+            <textarea id="gap-override" rows="3" class="json-block" placeholder='{"Concept_Name": "..."}'></textarea>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="btn-tier2">Generate Scaled Blueprint</button>
+            <span class="endpoint-chip"><code>POST</code> /tier2/run</span>
+          </div>
+          <div id="tier2-status" class="status" hidden></div>
+          <div id="tier2-output" class="output" hidden></div>
+          <div class="actions" id="tier2-extra-actions" style="margin-top: 1rem;" hidden>
+            <button class="btn secondary small" id="btn-view-tier2-log">View Scaling Log</button>
+          </div>
+        </section>
+
+        <!-- Director Approval -->
+        <section class="card">
+          <div class="card-head">
+            <span class="step-badge">DR</span>
+            <div class="card-head__content">
+              <h2>Director's Gate</h2>
+              <p class="card-sub">Human-in-the-loop steering and homeostasis</p>
+            </div>
+          </div>
+          <div class="field" hidden>
+            <label for="director-input">steering Instructions</label>
+            <textarea id="director-input" rows="2" placeholder="Leave empty for auto-synthesis or prefix with OVERRIDE:"></textarea>
+          </div>
+          <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;" hidden>
+            <input type="checkbox" id="run-scope-mirror" checked>
+            <label for="run-scope-mirror" style="font-size: 0.9rem; cursor: pointer;">Execute SCOPE Mirrored Evolution</label>
+          </div>
+          <div class="actions" hidden>
+            <button class="btn primary" id="btn-director">Commit to Blueprint</button>
+            <span class="endpoint-chip"><code>POST</code> /tier2/director</span>
+          </div>
+          <div id="director-status" class="status" hidden></div>
+          <div id="director-output" class="output" hidden></div>
+          <div class="actions" id="director-extra-actions" hidden>
+            <button class="btn secondary small" id="btn-view-scope-report">View SCOPE Report</button>
+            <button class="btn secondary small" id="btn-view-evolution" hidden>View DNA Evolution</button>
+          </div>
+          
+          <!-- Blueprint Chat -->
+          <div id="blueprint-chat-section" class="chat-section" hidden>
+            <div class="chat-head">
+              <h3>Architectural Q&A</h3>
+              <p>Ask follow-up questions about the finalized blueprint</p>
+            </div>
+            <div id="chat-messages" class="chat-messages"></div>
+            <div class="chat-input-wrap">
+              <input type="text" id="chat-input" placeholder="How do I deploy this?">
+              <button class="btn primary small" id="btn-chat-send">Send</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- DNA Vault -->
+        <section class="card">
+          <div class="card-head">
+            <span class="step-badge">DNA</span>
+            <div class="card-head__content">
+              <h2>Agent DNA Vault</h2>
+              <p class="card-sub">Persistent persona storage and self-evolution logs</p>
+            </div>
+          </div>
+          <div class="actions" style="margin-bottom: 2rem;">
+            <button class="btn secondary" id="btn-dna">Sync DNA Vault</button>
+            <span class="endpoint-chip"><code>GET</code> /dna/agents</span>
+          </div>
+          <div id="dna-table-wrap" class="table-shell" hidden>
+            <!-- DNA content now routes to aux-panel, but keeping placeholder -->
+          </div>
+        </section>
+
+        <!-- Memory Bank -->
+        <section class="card" id="memory-card">
+          <div class="card-head">
+            <span class="step-badge">MEM</span>
+            <div class="card-head__content">
+              <h2>Reasoning Memory</h2>
+              <p class="card-sub">Write & retrieve council reasoning traces</p>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="memory-agent-id">Agent ID</label>
+              <input type="text" id="memory-agent-id" value="tier2_scout">
+            </div>
+            <div class="field">
+              <label for="memory-phase">Phase</label>
+              <input type="text" id="memory-phase" value="e2e_test">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="memory-reasoning">Reasoning to store</label>
+            <textarea id="memory-reasoning" rows="3" placeholder="Paste a short reasoning trace..."></textarea>
+          </div>
+
+          <div class="actions">
+            <button class="btn secondary" id="btn-memory-add">Add Reasoning</button>
+            <span class="endpoint-chip"><code>POST</code> /memory/reasoning</span>
+          </div>
+
+          <div class="output" style="margin-top: 1.5rem;">
+            <h3>Retrieve Similar</h3>
+            <div class="field" style="margin-top: 1rem;">
+              <label for="memory-retrieve-query">Query</label>
+              <input type="text" id="memory-retrieve-query" placeholder="e.g. timeout handling in ollama">
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="memory-retrieve-agent">Agent filter (optional)</label>
+                <input type="text" id="memory-retrieve-agent" placeholder="tier2_scout">
+              </div>
+              <div class="field">
+                <label for="memory-retrieve-topk">Top K</label>
+                <input type="number" id="memory-retrieve-topk" value="5" min="1" max="20">
+              </div>
+            </div>
+            <div class="actions">
+              <button class="btn secondary small" id="btn-memory-retrieve">Retrieve</button>
+              <span class="endpoint-chip"><code>POST</code> /memory/retrieve</span>
+            </div>
+          </div>
+
+          <div class="output" style="margin-top: 1.5rem;">
+            <h3>Agent Vibes</h3>
+            <div class="grid-2" style="margin-top: 1rem;">
+              <div class="field">
+                <label for="memory-vibes-agent">Agent ID</label>
+                <input type="text" id="memory-vibes-agent" placeholder="tier2_scout">
+              </div>
+              <div class="field">
+                <label>Action</label>
+                <button class="btn secondary small" id="btn-memory-vibes-get">Get Vibes</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="memory-status" class="status" hidden></div>
+          <div id="memory-output" class="output" hidden></div>
+        </section>
+
+        <!-- Advanced Graph -->
+        <section class="card" style="border-style: dashed; opacity: 0.8;">
+          <div class="card-head">
+            <span class="step-badge">LG</span>
+            <div class="card-head__content">
+              <h2>Orchestrated Graph</h2>
+              <p class="card-sub">One-shot LangGraph execution (Experimental)</p>
+            </div>
+          </div>
+          <div class="actions" style="flex-wrap:wrap;">
+            <button class="btn secondary" id="btn-council" hidden>Run Full Orchestration</button>
+            <span class="endpoint-chip" hidden><code>POST</code> /council/run</span>
+            <button class="btn secondary" id="btn-skill-loom">Run Skill-Loom (Single Thread)</button>
+            <span class="endpoint-chip"><code>POST</code> /skill-loom/run</span>
+          </div>
+          <div id="council-status" class="status" hidden></div>
+          <div id="council-output" class="output" hidden></div>
+          <div id="skill-loom-status" class="status" hidden></div>
+          <div id="skill-loom-output" class="output" hidden></div>
+        </section>
+      </main>
+
+      <footer style="margin-top: 4rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+        <p>&copy; 2026 Architect's Council. Powered by Neural Neon Design System.</p>
+      </footer>
+    </div>
+
+    <!-- RIGHT AUX PANEL -->
+    <aside class="aux-panel" id="aux-panel" hidden>
+      <div class="aux-header">
+        <h3 id="aux-title">Details</h3>
+        <button class="close-btn" id="btn-close-aux">&times;</button>
+      </div>
+      <div id="aux-content" class="aux-content"></div>
+    </aside>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

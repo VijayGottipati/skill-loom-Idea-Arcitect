@@ -1,0 +1,15 @@
+# The Architect's Council — project laws
+
+## Layout (source of truth)
+- DNA vault SQLite: `agents/dna_vault.sqlite` (table `dna_vault`). Env override: `SQLITE_PATH`.
+- Logs: `logs/council_core.log`, `logs/tier1_debate.log` (aggregate), `logs/tier1_debate_{session}.log` (per session), `logs/tier2_scaling.log`.
+- Blueprint output: `PROJECT_BLUEPRINT.md` at `PROJECT_ROOT` (default `.`).
+- Archives: `.build_history/v{version}_{project}/`.
+
+## Stack
+- FastAPI app: `app.main` — also exposed as `main:app` from repo-root `main.py` for `uvicorn main:app`.
+- No LangSmith. Local tracing only.
+
+## Editing
+- Prefer changes under `app/`. Root `main.py` / `mirror_service.py` are entry shims unless you intentionally flatten the tree.
+- Match existing patterns; avoid drive-by refactors.
